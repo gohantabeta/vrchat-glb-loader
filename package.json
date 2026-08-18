@@ -1,18 +1,18 @@
 {
-  "name": "io.github.vr-voyage.vrchat.glb-loader",
-  "displayName": "Voyage 3D Model Loader",
-  "version": "1.1.2",
+  "name": "io.github.gohantabeta.vrchat.glb-loader",
+  "displayName": "gohantabeta 3D Model Loader",
+  "version": "1.2.1",
   "description": "VRChat World scripts and gimmicks to load 3D Models files at runtime. Currently only support GLB and VRM to a small extent.",
   "gitDependencies": {},
   "vpmDependencies": {
     "com.vrchat.worlds": ">=3.5.2-beta.2",
     "io.github.vr-voyage.vrchat.glb-loader.shaders": "1.0.2"
   },
-  "repository": "https://github.com/vr-voyage/vrchat-glb-loader",
+  "repository": "https://github.com/gohantabeta/vrchat-glb-loader",
   "author": {
     "name": "Voyage Voyage",
     "email": "voyage@dontcontactmebymail.com",
-    "url": "https://github.com/vr-voyage"
+    "url": "https://github.com/gohantabeta"
   },
   "legacyFolders": {},
   "legacyFiles": {},
