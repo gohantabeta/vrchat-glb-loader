@@ -6,7 +6,12 @@ using VRC.Udon;
 
 public class HierarchyManager : UdonSharpBehaviour
 {
+    public const float MinScale = 0.1f;
+    public const float MaxScale = 10f;
+    public const float DefaultScale = 1f;
+
     public BoxCollider ownCollider;
+    float currentScale = DefaultScale;
 
     public void SceneLoaded()
     {
@@ -15,7 +20,28 @@ public class HierarchyManager : UdonSharpBehaviour
         Transform t = transform;
         t.localPosition = Vector3.zero;
         t.localRotation = Quaternion.identity;
-        t.localScale = Vector3.one;
+        ResetScale();
+    }
+
+    public float GetScale()
+    {
+        return currentScale;
+    }
+
+    public void SetScale(float scale)
+    {
+        currentScale = Mathf.Clamp(scale, MinScale, MaxScale);
+        transform.localScale = Vector3.one * currentScale;
+    }
+
+    public void SetScaleNormalized(float normalizedValue)
+    {
+        SetScale(Mathf.Lerp(MinScale, MaxScale, Mathf.Clamp01(normalizedValue)));
+    }
+
+    public void ResetScale()
+    {
+        SetScale(DefaultScale);
     }
 
     public void SetChildrenCollidersState(bool state)
